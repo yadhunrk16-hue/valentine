@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Malavika 💕</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+p {
+    font-size: 1.3rem;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff3366;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: white;
+    color: #ff3366;
+    position: absolute;
+}
+
+.hearts {
+    font-size: 40px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* Confetti hearts */
+.confetti {
+    position: fixed;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <div class="hearts">💖 💘 💖</div>
+    <h1>Malavika 💕</h1>
+    <p>You make my world brighter every single day ✨</p>
+    <h2>Will you be my Valentine? 💌</h2>
+
+    <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onclick="moveNo()" onmouseover="moveNo()">NO 🙈</button>
+</div>
+
+<!-- Hidden YouTube music -->
+<iframe
+    id="music"
+    width="0"
+    height="0"
+    src="https://www.youtube.com/embed/PXGycbkbtW0?enablejsapi=1"
+    frameborder="0"
+    allow="autoplay">
+</iframe>
+
+<script>
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const padding = 120;
+    btn.style.left = Math.random() * (window.innerWidth - padding) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - padding) + "px";
+}
+
+function yesClicked() {
+    // 📱 Mobile vibration (if supported)
+    if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200, 100, 400]);
+    }
+
+    // 🎶 Play music
+    const iframe = document.getElementById("music");
+    iframe.src += "&autoplay=1";
+
+    // 💥 Heart confetti blast
+    for (let i = 0; i < 60; i++) {
+        createConfetti();
+    }
+
+    // 💖 Change content
+    document.getElementById("main").innerHTML = `
+        <h1>Yayyy!!! ❤️😍</h1>
+        <p>Malavika, you just made my heart explode with happiness 💘</p>
+        <p>I love you endlessly 💖</p>
+        <div style="font-size:50px;">💞💞💞</div>
+    `;
+}
+
+function createConfetti() {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.innerHTML = "💖";
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+        confetti.remove();
+    }, 3000);
+}
+</script>
+
+</body>
+</html>
